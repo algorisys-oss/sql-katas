@@ -376,7 +376,35 @@ Key insight:
 
 ---
 
-## PHASE 10 — Real-World SQL Challenges
+## PHASE 10 — Stored Procedures & Cursors
+
+**Goal:** Understand server-side procedural logic and when (not) to use it
+
+### 10A — Stored Procedures & Functions
+Teach:
+- Functions vs procedures (return value, transaction control)
+- PL/pgSQL and MySQL syntax side-by-side (PostgreSQL first)
+- Parameter modes (IN, OUT, INOUT)
+- Returning tables, error handling, security context
+- `LANGUAGE sql` vs `LANGUAGE plpgsql` and inlining
+- When to use stored procedures vs application logic
+
+### 10B — Cursors
+Teach:
+- What a cursor is — a pointer to a result set for row-by-row processing
+- **Why cursors are almost always the wrong choice** — set-based SQL is faster
+- PostgreSQL cursors: explicit, FOR loop, parameterized, SQL-level, scrollable, refcursors
+- MySQL cursors: forward-only, read-only, procedure-only
+- Batch fetching (`FETCH n`) vs single-row fetching
+- Refactoring cursor code to set-based SQL
+- Legitimate cursor use cases (side effects, memory-constrained batches, admin scripts)
+
+Key insight:
+> Cursors exist for the rare cases where row-by-row processing is unavoidable. Default to set-based SQL — it is faster, simpler, and what the engine is optimized for.
+
+---
+
+## PHASE 11 — Real-World SQL Challenges
 
 **Goal:** Apply everything together
 
